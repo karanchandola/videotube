@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { setTheme } from "@/store/themeSlice";
 import { toast } from "sonner";
 import { useState } from "react";
-import { Input } from "@base-ui/react";
+import { Input } from "@/components/ui/input";
 
 export function Navbar() {
     const navigate = useNavigate();
@@ -50,24 +50,24 @@ export function Navbar() {
                 </Link>
 
                 {/* 2. Inline Interactive Navigation Row */}
-                <nav className="flex items-center justify-center gap-4 transition-all duration-300 ease-in-out">
+                <nav className="flex items-center justify-center gap-4 transition-all duration-500 ease-in-out">
                     
                     {/* --- VIDEOS ELEMENT --- */}
                     <div 
-                        className={`relative flex items-center transition-all duration-300 ease-in-out ${
+                        className={`relative flex items-center transition-all duration-500 ease-in-out ${
                             isVideosPage ? "w-48 sm:w-64" : "w-20"
                         }`}
                     >
                         {isVideosPage ? (
                             <div className="relative w-full flex items-center animate-in fade-in zoom-in-95 duration-200">
                                 <Search className="absolute left-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
-                                <input
-                                    type="text"
+                                <Input
+                                    type="search"
                                     value={searchVal}
                                     onChange={(e) => setSearchVal(e.target.value)}
                                     placeholder="Search videos..."
-                                    className="w-full h-9 pl-9 pr-3 rounded-full border border-violet-200 bg-white/60 text-sm shadow-sm outline-none transition-all focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600 dark:border-cyan-800 dark:bg-black/40 dark:text-white"
-                                    autoFocus
+                                    aria-label="Search videos"
+                                    className="h-9 w-full rounded-full border-violet-200 bg-white/60 pl-9 pr-3 text-sm text-foreground shadow-sm outline-none transition-all placeholder:text-muted-foreground focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600 dark:border-cyan-800 dark:bg-black/40 dark:text-white"
                                 />
                             </div>
                         ) : (
@@ -83,7 +83,7 @@ export function Navbar() {
 
                     {/* --- TWEETS ELEMENT --- */}
                     <div 
-                        className={`relative flex items-center transition-all duration-300 ease-in-out ${
+                        className={`relative flex items-center transition-all duration-500 ease-in-out ${
                             isTweetsPage ? "w-48 sm:w-64" : "w-20"
                         }`}
                     >
@@ -95,8 +95,8 @@ export function Navbar() {
                                     value={searchVal}
                                     onChange={(e) => setSearchVal(e.target.value)}
                                     placeholder="Search tweets..."
-                                    className="w-full h-9 pl-9 pr-3 rounded-full border border-violet-200 bg-white/60 text-sm shadow-sm outline-none transition-all focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600 dark:border-cyan-800 dark:bg-black/40 dark:text-white"
-                                    autoFocus
+                                    aria-label="Search tweets"
+                                    className="h-9 w-full rounded-full border-violet-200 bg-white/60 pl-9 pr-3 text-sm text-foreground shadow-sm outline-none transition-all placeholder:text-muted-foreground focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600 dark:border-cyan-800 dark:bg-black/40 dark:text-white"
                                 />
                             </div>
                         ) : (
