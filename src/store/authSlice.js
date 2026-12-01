@@ -10,11 +10,11 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         login: (state, action) => {
-            console.log("User logged in:", action.payload);
             state.isAuthenticated = true;
             state.user = action.payload;
         },
         logout: (state) => {
+            console.log("logged out : ", state);
             state.isAuthenticated = false;
             state.user = null;
         },

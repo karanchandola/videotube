@@ -11,23 +11,23 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FieldError } from "@/components/ui/field"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { toast } from "sonner"
 import { login as AuthLogin } from "@/store/authSlice"
 import { useNavigate } from "react-router-dom";
-import config from "@/config/config"
+
 
 export function Login() {
-    const [loginMethod, setLoginMethod] = useState("email"); // "email" or "username"
 
-    const { register, handleSubmit, formState: { errors } } = useForm();
-    const usedispatch = useDispatch();
+    const user = useSelector((state) => state.auth.user);
     const navigate = useNavigate();
 
-
+    const [loginMethod, setLoginMethod] = useState("email"); // "email" or "username"
+    const { register, handleSubmit, formState: { errors } } = useForm();
+    const usedispatch = useDispatch();
 
     const handleLogin = async (data) => {
         try {
@@ -53,6 +53,16 @@ export function Login() {
         }
     }
 
+
+    useEffect(() => {
+        if (user) {
+            toast.warning("You are already logged in. Redirecting to dashboard...", {
+                id: "already-logged-in",
+            });
+            navigate("/dashboard", { replace: true });
+        }
+    }, [user, navigate]);
+
     const toggleLoginMethod = () => {
         setLoginMethod((prevMethod) => (prevMethod === "email" ? "username" : "email"));
     }
@@ -64,7 +74,7 @@ export function Login() {
                     Enter your email below to login to your account
                 </CardDescription>
                 <CardAction>
-                    <Button variant="link">Sign Up</Button>
+                    <Button variant="link" onClick={() => navigate("/signup")}>Sign Up</Button>
                 </CardAction>
             </CardHeader>
             <form onSubmit={handleSubmit(handleLogin)}>
