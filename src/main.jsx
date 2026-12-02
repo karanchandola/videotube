@@ -10,6 +10,8 @@ import { Dashboard } from './pages/dashboard'
 import { Login } from './components/Login'
 import Videos from './pages/Videos'
 import Tweets from './pages/Tweets'
+import { Signup } from './components/Signup'
+import { UserVerification } from './components/UserVerification'
 
 const router = createBrowserRouter([
   {
@@ -23,6 +25,14 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/signup",
+        element: <Signup />,
+      },
+      {
+        path: "/verifyUser",
+        element: <UserVerification />,
       },
       {
         path: "/videos",
