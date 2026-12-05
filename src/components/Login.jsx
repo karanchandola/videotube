@@ -38,6 +38,7 @@ export function Login() {
 
             if (!response.status || response.status !== 200) {
                 toast.error(`Login failed: No user data in response`);
+
                 console.error("Login failed: No user data in response", response.data);
                 return;
             }
