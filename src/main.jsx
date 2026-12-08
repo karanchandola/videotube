@@ -8,10 +8,12 @@ import { Toaster } from '@/components/ui/sonner'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Dashboard } from './pages/dashboard'
 import { Login } from './components/Login'
-import Videos from './pages/Videos'
+// import Video from './pages/Video'
 import Tweets from './pages/Tweets'
 import { Signup } from './components/Signup'
 import { UserVerification } from './components/UserVerification'
+import Videos from './pages/Videos'
+import { Video } from './components/video/Video'
 
 const router = createBrowserRouter([
   {
@@ -42,7 +44,14 @@ const router = createBrowserRouter([
         path: "/tweets",
         element: <Tweets />
       },
-    
+      {
+        path: "/videos",
+        element: <Videos />
+      },
+      {
+        path: '/videos/:videoId',
+        element: <Video />
+      },
     ],
   },
 
