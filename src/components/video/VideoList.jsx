@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
 function VideoCard({ video }) {
@@ -89,7 +90,9 @@ export function VideoList() {
         <div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
                 {videos.map((video) => (
-                    <VideoCard key={video?._id} video={video} />
+                    <Link to={`/videos/${video._id}`} key={video._id}>
+                        <VideoCard video={video} />
+                    </Link>
                 ))}
             </div>
 
