@@ -175,7 +175,7 @@ export const Video = () => {
 
     return (
         <div className="mx-auto">
-            <div className="">
+            <div>
                 <div className="min-w-0">
                     <div className="aspect-video w-full h-[650px] overflow-hidden bg-black shadow-lg shadow-black/10 ring-1 ring-border/50 ">
                         {playbackError ? (
