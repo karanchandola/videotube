@@ -162,7 +162,7 @@ export function VideoList() {
 
     return (
         <section className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-8" aria-label="Videos">
-            <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
                 {videos.map((video) => (
                     <VideoCard key={video._id} video={video} />
                 ))}
