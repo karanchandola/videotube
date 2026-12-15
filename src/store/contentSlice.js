@@ -15,6 +15,14 @@ const contentSlice = createSlice({
             state.videos = action.payload;
             state.videosLastFetched = new Date().toISOString();
         },
+        upsertVideo: (state, action) => {
+            const existingIndex = state.videos.findIndex((video) => video._id === action.payload._id);
+            if (existingIndex === -1) {
+                state.videos.push(action.payload);
+            } else {
+                state.videos[existingIndex] = action.payload;
+            }
+        },
         setPosts: (state, action) => {
             state.posts = action.payload;
             state.postsLastFetched = new Date().toISOString();
@@ -41,5 +49,5 @@ const contentSlice = createSlice({
 
 
 
-export const { setVideos, setPosts, toggleLike, addComment } = contentSlice.actions;
+export const { setVideos, upsertVideo, setPosts, toggleLike, addComment } = contentSlice.actions;
 export default contentSlice.reducer;

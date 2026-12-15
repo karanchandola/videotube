@@ -18,7 +18,7 @@ function App() {
   return (
     <>
       <Navbar />
-        <main className="w-full flex-1">
+        <main className="w-full">
           <Outlet />
         </main>
     </>
