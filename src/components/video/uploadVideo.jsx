@@ -14,8 +14,12 @@ export function UploadVideo() {
 
     const uploadVideo = async (data) => {
         try {
-            await axios.post("/api/v1/videos/uploadVideo", data);
+            const response = await axios.post("/api/v1/videos/uploadVideo", data);
 
+            if (response.status === 200) {
+                toast.success("Video uploaded successfully!");
+                useNavigate("/dashboard/videos");
+            }
 
 
         } catch (error) {
