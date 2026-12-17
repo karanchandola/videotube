@@ -89,7 +89,7 @@ export function VideoList() {
             : "/api/v1/videos/getVideos?limit=10";
         const response = await axios.get(url, { signal });
 
-        // console.log("Fetched videos:", response.data);
+        console.log("Fetched videos:", response.data);
         return response.data;
     }, []);
 

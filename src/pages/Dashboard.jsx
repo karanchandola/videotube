@@ -3,7 +3,7 @@ import { UploadVideo } from '@/components/video/uploadVideo';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Separator } from '@base-ui/react';
 
 export const Dashboard = () => {
@@ -19,7 +19,7 @@ export const Dashboard = () => {
 
     return (
         <SidebarProvider
-            className="h-full"
+            className="h-[calc(100svh-3.5rem)] min-h-0 overflow-hidden"
             style={
                 {
                     "--sidebar-width": "calc(var(--spacing) * 72)",
@@ -31,7 +31,10 @@ export const Dashboard = () => {
                 variant="inset"
                 className="top-14 h-[calc(100svh-3.5rem)]"
             />
-            <SidebarInset className="min-h-full">
+            <SidebarInset
+                className="hide-scrollbar min-h-0 overflow-y-auto"
+                tabIndex={0}
+            >
                 <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
                     <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
                         <SidebarTrigger className="-ml-1" />
@@ -41,7 +44,7 @@ export const Dashboard = () => {
                         />
                     </div>
                 </header>
-                <UploadVideo />
+                <Outlet />
             </SidebarInset>
         </SidebarProvider>
     )

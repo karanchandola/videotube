@@ -14,6 +14,11 @@ import { Signup } from './components/Signup'
 import { UserVerification } from './components/UserVerification'
 import Videos from './pages/Videos'
 import { Video } from './components/video/Video'
+import { AccountSettings } from './components/AccountSetting'
+import { SendFeedback } from './components/SendFeedback'
+import { Content } from './components/Content'
+import { ChannelAnalytics } from './components/dashboard/channel-analytics'
+import { VideoList } from './components/video/VideoList'
 
 const router = createBrowserRouter([
   {
@@ -23,6 +28,24 @@ const router = createBrowserRouter([
       {
         path: "/dashboard",
         element: <Dashboard />,
+        children: [
+          {
+            index: true,
+            element: <ChannelAnalytics />,
+          },
+          {
+            path: "content",
+            element: <Content />,
+          },
+          {
+            path: "account/settings",
+            element: <AccountSettings />,
+          },
+          {
+            path: "feedback",
+            element: <SendFeedback />,
+          }
+        ]
       },
       {
         path: "/login",
@@ -37,20 +60,22 @@ const router = createBrowserRouter([
         element: <UserVerification />,
       },
       {
-        path: "/videos",
-        element: <Videos />
-      },
-      {
         path: "/tweets",
         element: <Tweets />
       },
       {
         path: "/videos",
-        element: <Videos />
-      },
-      {
-        path: '/videos/:videoId',
-        element: <Video />
+        element: <Videos />,
+        children: [
+          {
+            index: true,
+            element: <VideoList />
+          },
+          {
+            path: '/videos/:videoId',
+            element: <Video />
+          },
+        ]
       },
     ],
   },
