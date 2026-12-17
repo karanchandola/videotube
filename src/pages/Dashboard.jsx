@@ -1,21 +1,48 @@
-import React, { useEffect, useState } from 'react';
+import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
+import { UploadVideo } from '@/components/video/uploadVideo';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { Separator } from '@base-ui/react';
 
 export const Dashboard = () => {
     const user = useSelector((state) => state.auth.user);
-    const [userData, setUserData] = useState(user);
     const navigate = useNavigate();
 
     useEffect(() => {
-        setUserData(user);
-        if(!user) {
+        if (!user) {
             navigate('/login');
         }
-    }, [user]);
+    }, [navigate, user]);
 
 
     return (
-        <h1 className='text-2xl font-bold bg-red-700 text-white'>Welcome to the Dashboard, {userData?.username || 'User'}!</h1>
+        <SidebarProvider
+            className="h-full"
+            style={
+                {
+                    "--sidebar-width": "calc(var(--spacing) * 72)",
+                    "--header-height": "calc(var(--spacing) * 12)",
+                }
+            }
+        >
+            <DashboardSidebar
+                variant="inset"
+                className="top-14 h-[calc(100svh-3.5rem)]"
+            />
+            <SidebarInset className="min-h-full">
+                <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
+                    <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
+                        <SidebarTrigger className="-ml-1" />
+                        <Separator
+                            orientation="vertical"
+                            className="mx-2 data-[orientation=vertical]:h-4"
+                        />
+                    </div>
+                </header>
+                <UploadVideo />
+            </SidebarInset>
+        </SidebarProvider>
     )
 }

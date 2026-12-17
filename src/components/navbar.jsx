@@ -39,8 +39,8 @@ export function Navbar() {
     };
 
     return (
-        <header className="sticky top-0 z-50 border-b border-violet-100/80 bg-[rgba(252,251,255,0.82)] backdrop-blur-xl dark:border-cyan-800/80 dark:bg-[rgba(0,0,0,0.82)]">
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 py-2 sm:px-6 md:py-2 lg:px-8">
+        <header className="sticky top-0 z-50 h-14 border-b border-violet-100/80 bg-[rgba(252,251,255,0.82)] backdrop-blur-xl dark:border-cyan-800/80 dark:bg-[rgba(0,0,0,0.82)]">
+            <div className="mx-auto grid h-full w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 sm:px-6 lg:px-8">
                 
                 {/* 1. Logo */}
                 <Link to="/" className="text-sm font-medium leading-none outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50">
