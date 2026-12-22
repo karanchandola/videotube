@@ -2,6 +2,7 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { Input } from "../ui/input";
 
 export function AddComment({ _videoId, ...props}){
     const navigate = useNavigate();
@@ -25,7 +26,22 @@ export function AddComment({ _videoId, ...props}){
     }
     return(
         <form onSubmit={handleSubmit(uploadComment)}>
-            {/* Add your form fields here */}
+            <div className="flex flex-col gap-2 border-b-2 border-gray-300 pb-2">
+                <Input
+                    type="text"
+                    placeholder="Add a comment"
+                    {...register("comment", { required: "Comment is required" })}
+                />
+                {errors.comment && <span className="text-red-500">{errors.comment.message}</span>}
+            </div>
+            <input
+                type="hidden"
+                value={_videoId}
+                {...register("videoId")}
+                />
+                <button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Submitting..." : "Submit"}
+                </button>
         </form>
     )
 }
