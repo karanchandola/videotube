@@ -5,10 +5,9 @@ import App from './App.jsx'
 import { Provider } from 'react-redux'
 import store from '@/store/store'
 import { Toaster } from '@/components/ui/sonner'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { Dashboard } from './pages/dashboard'
 import { Login } from './components/Login'
-// import Video from './pages/Video'
 import Tweets from './pages/Tweets'
 import { Signup } from './components/Signup'
 import { UserVerification } from './components/UserVerification'
@@ -19,6 +18,7 @@ import { SendFeedback } from './components/SendFeedback'
 import { Content } from './components/Content'
 import { ChannelAnalytics } from './components/dashboard/channel-analytics'
 import { VideoList } from './components/video/VideoList'
+import { ProtectedRoute, PublicOnlyRoute } from './components/AuthRoutes'
 
 const router = createBrowserRouter([
   {
@@ -26,60 +26,79 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: "/dashboard",
-        element: <Dashboard />,
-        children: [
-          {
-            index: true,
-            element: <ChannelAnalytics />,
-          },
-          {
-            path: "content",
-            element: <Content />,
-          },
-          {
-            path: "account/settings",
-            element: <AccountSettings />,
-          },
-          {
-            path: "feedback",
-            element: <SendFeedback />,
-          }
-        ]
+        index: true,
+        element: <Navigate to="/videos" replace />,
+      },
+
+      // 1. Public Routes (Accessible whether logged in or not)
+      {
+        path: "tweets",
+        element: <Tweets />,
       },
       {
-        path: "/login",
-        element: <Login />,
-      },
-      {
-        path: "/signup",
-        element: <Signup />,
-      },
-      {
-        path: "/verifyUser",
-        element: <UserVerification />,
-      },
-      {
-        path: "/tweets",
-        element: <Tweets />
-      },
-      {
-        path: "/videos",
+        path: "videos",
         element: <Videos />,
         children: [
           {
             index: true,
-            element: <VideoList />
+            element: <VideoList />,
           },
           {
-            path: '/videos/:videoId',
-            element: <Video />
+            path: ":videoId", // Relative child path (resolves to /videos/:videoId)
+            element: <Video />,
           },
-        ]
+        ],
+      },
+
+      // 2. Guest-Only Routes (Redirects to /videos if already logged in)
+      {
+        element: <PublicOnlyRoute />,
+        children: [
+          {
+            path: "login",
+            element: <Login />,
+          },
+          {
+            path: "signup",
+            element: <Signup />,
+          },
+        ],
+      },
+
+      // 3. Protected Routes (Requires authentication)
+      {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "dashboard",
+            element: <Dashboard />,
+            children: [
+              {
+                index: true,
+                element: <ChannelAnalytics />,
+              },
+              {
+                path: "content",
+                element: <Content />,
+              },
+              {
+                path: "account/settings",
+                element: <AccountSettings />,
+              },
+              {
+                path: "feedback",
+                element: <SendFeedback />,
+              },
+            ],
+          },
+          {
+            path: "verifyUser",
+            element: <UserVerification />,
+          },
+        ],
       },
     ],
   },
-
 ])
 
 createRoot(document.getElementById('root')).render(
